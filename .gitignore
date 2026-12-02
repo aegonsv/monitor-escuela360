@@ -1,0 +1,15 @@
+# Credenciales — NUNCA subir
+.env
+
+# Datos personales generados en cada equipo
+datos/mensajes_reales.json
+salida/tablero.html
+salida/estado.json
+
+# Python
+__pycache__/
+*.pyc
+
+# Pruebas locales
+pruebas/
+.claude/

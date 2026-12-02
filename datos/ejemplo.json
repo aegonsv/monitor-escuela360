@@ -1,0 +1,23 @@
+{
+  "_nota": "Datos de EJEMPLO genéricos para ver el tablero sin credenciales. Reemplazados por datos/mensajes_reales.json cuando el monitor corre de verdad.",
+  "generado": "ejemplo",
+  "hijos": [
+    {
+      "kid": "hijo1", "nombre": "Hijo Uno", "grado": "Primer Grado",
+      "mensajes": [
+        { "ttl": "Reunión de padres primer trimestre", "fecha": "30/11/2026 18:00", "who": "Maestra de grado", "leido": null },
+        { "ttl": "Materiales para actividad de arte", "fecha": "28/11/2026 10:00", "who": "Maestra de grado", "leido": null },
+        { "ttl": "Colegiaturas .", "fecha": "13/11/2026 14:00", "who": "Secretaría", "leido": null },
+        { "ttl": "Recordatorio Semana Deportiva", "fecha": "13/11/2026 10:00", "who": "Coordinación", "leido": null }
+      ]
+    },
+    {
+      "kid": "hijo2", "nombre": "Hija Dos", "grado": "Parvularia",
+      "mensajes": [
+        { "ttl": "Proyecto de recortado", "fecha": "01/12/2026 09:00", "who": "Maestra de parvularia", "leido": null },
+        { "ttl": "Cuota colegial", "fecha": "07/11/2026 07:00", "who": "Secretaría", "leido": null },
+        { "ttl": "Mercadito y Juegos", "fecha": "05/11/2026 14:00", "who": "Maestra de parvularia", "leido": null }
+      ]
+    }
+  ]
+}

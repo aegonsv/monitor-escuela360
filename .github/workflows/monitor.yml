@@ -1,0 +1,63 @@
+name: Monitor Escolar
+
+# Cuándo se ejecuta. El horario lo define la persona durante la instalación.
+# Los cron de GitHub Actions están en hora UTC. El Salvador es UTC-6, así que
+# para una hora local de El Salvador hay que SUMAR 6.
+# Ejemplos ya calculados para El Salvador:
+#   7:00 am SV  -> 13:00 UTC  -> "0 13 * * *"
+#   1:00 pm SV  -> 19:00 UTC  -> "0 19 * * *"
+#   7:00 pm SV  -> 01:00 UTC del día siguiente -> "0 1 * * *"
+on:
+  schedule:
+    # EDITÁ estas líneas según la frecuencia elegida. Por defecto: 7am y 7pm SV.
+    - cron: "0 13 * * *"   # 7:00 am El Salvador
+    - cron: "0 1 * * *"    # 7:00 pm El Salvador
+  workflow_dispatch:        # permite ejecutarlo a mano desde la pestaña Actions
+
+# Permite que el workflow guarde el estado (qué mensajes ya avisó) en el repo.
+permissions:
+  contents: write
+
+concurrency:
+  group: monitor-escolar
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Ejecutar el monitor
+        env:
+          ESC_USUARIO: ${{ secrets.ESC_USUARIO }}
+          ESC_CLAVE: ${{ secrets.ESC_CLAVE }}
+          MAIL_SMTP: ${{ secrets.MAIL_SMTP }}
+          MAIL_PUERTO: ${{ secrets.MAIL_PUERTO }}
+          MAIL_USUARIO: ${{ secrets.MAIL_USUARIO }}
+          MAIL_CLAVE: ${{ secrets.MAIL_CLAVE }}
+          MAIL_PARA: ${{ secrets.MAIL_PARA }}
+        run: python monitor.py
+
+      - name: Guardar el estado (qué ya avisó)
+        run: |
+          if [ -n "$(git status --porcelain salida/estado.json)" ]; then
+            git config user.name "monitor-bot"
+            git config user.email "monitor-bot@users.noreply.github.com"
+            git add salida/estado.json
+            git commit -m "Actualizar estado del monitor [skip ci]"
+            git push
+          else
+            echo "Sin cambios en el estado."
+          fi

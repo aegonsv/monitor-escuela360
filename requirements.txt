@@ -1,0 +1,8 @@
+# El núcleo del monitor (login, lectura, clasificación, correo) usa SOLO la
+# librería estándar de Python. No necesita instalar nada para funcionar en
+# GitHub Actions.
+#
+# Opcionales, solo si se quiere extraer/resumir adjuntos en la nube:
+# pypdf>=5.0        # leer texto de PDF
+# (El OCR de imágenes necesita el binario 'tesseract', que no se instala por pip;
+#  en GitHub Actions se agregaría con 'sudo apt-get install -y tesseract-ocr tesseract-ocr-spa'.)
