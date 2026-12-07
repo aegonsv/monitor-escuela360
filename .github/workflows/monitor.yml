@@ -26,20 +26,38 @@ jobs:
   revisar:
     runs-on: ubuntu-latest
     steps:
+      # Si este repo no tiene credenciales (por ejemplo, el repo original que se
+      # comparte como plantilla), el monitor se salta sin marcar error.
+      - name: Revisar si hay credenciales
+        id: credenciales
+        env:
+          ESC_USUARIO: ${{ secrets.ESC_USUARIO }}
+        run: |
+          if [ -z "$ESC_USUARIO" ]; then
+            echo "::notice::Sin credenciales configuradas en este repo. No se revisa el portal."
+            echo "hay=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "hay=si" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Descargar el código
+        if: steps.credenciales.outputs.hay == 'si'
         uses: actions/checkout@v4
 
       - name: Preparar Python
+        if: steps.credenciales.outputs.hay == 'si'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Instalar dependencias
+        if: steps.credenciales.outputs.hay == 'si'
         run: |
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
       - name: Ejecutar el monitor
+        if: steps.credenciales.outputs.hay == 'si'
         env:
           ESC_USUARIO: ${{ secrets.ESC_USUARIO }}
           ESC_CLAVE: ${{ secrets.ESC_CLAVE }}
@@ -51,6 +69,7 @@ jobs:
         run: python monitor.py
 
       - name: Guardar el estado (qué ya avisó)
+        if: steps.credenciales.outputs.hay == 'si'
         run: |
           if [ -n "$(git status --porcelain salida/estado.json)" ]; then
             git config user.name "monitor-bot"
