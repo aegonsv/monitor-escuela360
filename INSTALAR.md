@@ -36,8 +36,15 @@ Si no está seguro del texto exacto, decile que inicie sesión en el portal y co
 el nombre de la tarjeta de cada hijo.
 
 ### Paso 2 — Subir el proyecto a SU GitHub
-1. Preguntá si quiere un repositorio **privado** (recomendado, para que nadie más
-   vea su configuración). Siempre privado salvo que diga lo contrario.
+1. El repositorio de la persona debe ser **PRIVADO, sin excepción**. Explicale
+   por qué con palabras simples: cada vez que el monitor corre, guarda en el repo
+   el archivo `salida/estado.json` con los títulos y fechas de los mensajes del
+   colegio. En un repo público, cualquiera en internet podría leer esa información
+   de sus hijos. Si la persona pide que sea público, no lo crees así: explicale el
+   riesgo y ofrecé la alternativa de correrlo solo en su computadora con `.env`.
+   - No uses «Fork» del repo original: un fork de un repo público no puede ser
+     privado. Usá «Use this template» o creá un repo nuevo privado y subí el código.
+   - Al terminar, verificá con `gh repo view --json visibility` que diga `PRIVATE`.
 2. Con `gh` (GitHub CLI) o git, creá el repo en la cuenta de la persona y subí
    el código. Si `gh` no está, guialo a instalarlo o a crear el repo a mano en
    github.com y luego hacer `git remote add` + `git push`.
@@ -116,4 +123,5 @@ Resumile:
 - Nunca escribas contraseñas en archivos versionados ni las imprimas.
 - El `.env` real nunca se sube: verificá que esté en `.gitignore`.
 - Si la persona pega una contraseña en el chat, no la repitas de vuelta.
-- Recomendá repositorio privado.
+- El repositorio de la persona SIEMPRE privado: guarda `salida/estado.json` con
+  datos de los mensajes del colegio. Nunca un fork público.

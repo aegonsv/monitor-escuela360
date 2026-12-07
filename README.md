@@ -15,7 +15,10 @@ inicia sesión y lo lee por HTTP directo.
 ## ¿Eres un papá/mamá que quiere instalarlo?
 
 1. Crea una cuenta gratis en [github.com](https://github.com) si no tienes.
-2. Sube este proyecto a tu propia cuenta de GitHub.
+2. Sube este proyecto a tu propia cuenta de GitHub en un repositorio **PRIVADO**
+   (botón «Use this template», no «Fork»). ⚠️ El monitor guarda en el repo los
+   títulos de los mensajes del colegio: en un repo público cualquiera podría
+   leer esa información de tus hijos.
 3. Ábrelo en **Claude Code** y escribe:
    *"Seguí la guía INSTALAR.md para configurarme el Monitor Escolar"*.
 
